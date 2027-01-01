@@ -3,7 +3,7 @@
 ነፃ እና ክፍት ምንጭ (Open-Source) የራስ-አስተናጋጅ **Grafana + Prometheus + Node Exporter** የክትትል (monitoring) ውቅር ለ **`grafana.adeyapps.com.et`**።
 
 ## የተካተቱ አገልግሎቶች (Official Images)
-- `grafana/grafana:latest` — ዳሽቦርድ እና እይታ (ወደ `127.0.0.1:3000` ብቻ የታሰረ)
+- `grafana/grafana:latest` — ዳሽቦርድ እና እይታ (ወደ `127.0.0.1:3004` ብቻ የታሰረ)
 - `prom/prometheus:latest` — የሜትሪክስ መሰብሰቢያ እና ማከማቻ (ውስጣዊ አውታረ መረብ ብቻ)
 - `prom/node-exporter:latest` — የአገልጋይ CPU/RAM/Disk ሜትሪክስ (ውስጣዊ አውታረ መረብ ብቻ)
 
@@ -23,12 +23,12 @@
 
 ## Reverse Proxy ማስታወሻ (`grafana.adeyapps.com.et`)
 
-Grafana በ `127.0.0.1:3000` ላይ ብቻ ስለሚሰራ በነባር ቀጥታ ድረ-ገጾች (live sites) ላይ ሳይጋጭ በ Reverse Proxy (HTTPS) ማገናኘት ይቻላል፦
+Grafana በ `127.0.0.1:3004` ላይ ብቻ ስለሚሰራ በነባር ቀጥታ ድረ-ገጾች (live sites) ላይ ሳይጋጭ በ Reverse Proxy (HTTPS) ማገናኘት ይቻላል፦
 
 **Caddy ምሳሌ (`Caddyfile`)፦**
 ```caddy
 grafana.adeyapps.com.et {
-    reverse_proxy 127.0.0.1:3000
+    reverse_proxy 127.0.0.1:3004
 }
 ```
 
@@ -39,7 +39,7 @@ server {
     server_name grafana.adeyapps.com.et;
 
     location / {
-        proxy_pass http://127.0.0.1:3000;
+        proxy_pass http://127.0.0.1:3004;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
